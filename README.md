@@ -16,7 +16,7 @@
 [→ 전체 목록](journal/INDEX.md)
 
 ### 🔍 최근 리뷰
-- 아직 리뷰가 없습니다.
+- [2026-W49](reviews/weekly/2026-W49.md)
 <!-- AUTO-END -->
 
 ---
