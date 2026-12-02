@@ -18,6 +18,7 @@
 
 ### 🔍 최근 리뷰
 - [2026-W49](reviews/weekly/2026-W49.md)
+- [2026-11](reviews/monthly/2026-11.md)
 <!-- AUTO-END -->
 
 ---
