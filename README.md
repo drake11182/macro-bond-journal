@@ -21,6 +21,7 @@
 [→ 전체 목록](journal/INDEX.md)
 
 ### 🔍 최근 리뷰
+- [2026-W52](reviews/weekly/2026-W52.md)
 - [2026-W51](reviews/weekly/2026-W51.md)
 - [2026-W50](reviews/weekly/2026-W50.md)
 - [2026-W49](reviews/weekly/2026-W49.md)
