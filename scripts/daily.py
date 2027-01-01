@@ -13,6 +13,7 @@ import argparse
 import datetime as dt
 import re
 
+import charts
 import macro
 import market
 from collect import inbox_since
@@ -139,7 +140,7 @@ def clean_refs(obj):
     return obj
 
 
-def render(mode, today, data, macro_md, events_md, result, picks, counts) -> str:
+def render(mode, today, data, macro_md, events_md, result, picks, counts, chart_md=()) -> str:
     result = clean_refs(result)
     cats = config()["categories"]
     title = "매크로·채권 일기" if mode == "weekday" else "주말 이벤트 체크"
@@ -148,7 +149,7 @@ def render(mode, today, data, macro_md, events_md, result, picks, counts) -> str
           f"<sub>자동 생성 {now_kst():%Y-%m-%d %H:%M} KST · 입력: 텔레그램 {counts['posts']}건 · "
           f"한경 {counts['news']}건 · ⭐내가 고른 글 {counts['picks']}건 · 시장 지표는 전일 종가 기준</sub>", ""]
 
-    md += ["## 1. 지표", "", "### 국내 금리", market.table(data, market.KR_TABLE), "",
+    md += ["## 1. 지표", "", *chart_md, "### 국내 금리", market.table(data, market.KR_TABLE), "",
            "### 크레딧", market.table(data, market.CREDIT_TABLE), "",
            "### 해외 금리 · 환율", market.table(data, market.GLOBAL_TABLE), "",
            "### 주식 · 달러 · 원자재", market.table(data, market.ASSET_TABLE), "",
@@ -163,7 +164,7 @@ def render(mode, today, data, macro_md, events_md, result, picks, counts) -> str
 
     md += ["## 3. ✏️ 내 판단 (AI 요약을 열기 전에)", ""]
     readings = config().get("readings", [])
-    if mode == "weekday" and readings:
+    if readings:
         r = readings[today.weekday() % len(readings)]
         md += [f"### 📄 오늘의 원문: [{r['title']}]({r['url']})", "",
                "<!-- MY-START : 가장 최근 발표분을 읽습니다 -->",
@@ -239,7 +240,7 @@ def main() -> None:
 
     counts = {"posts": len(posts), "news": len(news), "picks": len(picks)}
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render(mode, today, data, macro.tables(kr, us_rows), events_md, result, picks, counts), encoding="utf-8")
+    path.write_text(render(mode, today, data, macro.tables(kr, us_rows), events_md, result, picks, counts, charts.build(today)), encoding="utf-8")
     print(f"[daily] 작성 완료: {path}")
 
     state["last_daily"] = now.isoformat()
