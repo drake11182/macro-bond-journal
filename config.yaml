@@ -23,7 +23,7 @@ news_rss:
     url: https://www.hankyung.com/feed/international
 
 # 핵심 포인트 분류 (이 순서대로 일기에 표시)
-categories: [채권시장, 금리, 크레딧, 한국, 미국, FX, 이벤트]
+categories: [성장·경기, 물가, 고용, 통화·재정정책, 대외·무역, 금리·채권, 크레딧, FX, 주식·원자재, 이벤트]
 
 # 하루 핵심 포인트 개수 (평일 / 주말)
 max_points: 10
@@ -36,3 +36,26 @@ calendar:
 
 # 뷰 채점: |금리 변화| 가 이 값(bp) 이하이면 '중립'으로 판정
 view_neutral_band_bp: 5
+
+# 한국 실물지표: ECOS 100대 통계지표 이름에 아래 단어가 들어가면 표에 표시
+macro_kr: [GDP, 산업생산, 소매판매, 설비투자, 소비자물가, 생산자물가, 실업률, 고용률, 수출, 수입, 경상수지, 소비자심리, 기업]
+
+# 미국 실물지표 (FRED ID). how: level(그대로) / yoy(전년비) / diff(전기 대비 증감)
+macro_us:
+  - {name: "실질 GDP (전기비 연율)", id: A191RL1Q225SBEA, unit: "%"}
+  - {name: "산업생산 (전년비)", id: INDPRO, how: yoy, unit: "%"}
+  - {name: "소매판매 (전년비)", id: RSAFS, how: yoy, unit: "%"}
+  - {name: "CPI (전년비)", id: CPIAUCSL, how: yoy, unit: "%"}
+  - {name: "근원 CPI (전년비)", id: CPILFESL, how: yoy, unit: "%"}
+  - {name: "근원 PCE (전년비)", id: PCEPILFE, how: yoy, unit: "%"}
+  - {name: "실업률", id: UNRATE, unit: "%"}
+  - {name: "비농업고용 증감 (천명)", id: PAYEMS, how: diff}
+  - {name: "소비자심리 (미시간대)", id: UMCSENT}
+
+# 오늘의 원문 과제 (요일 순환: 월~금)
+readings:
+  - {title: "한국 수출입 동향 (산업통상부)", url: "https://www.motir.go.kr"}
+  - {title: "한국 소비자물가 동향 (국가데이터처)", url: "https://kostat.go.kr"}
+  - {title: "미국 CPI (BLS)", url: "https://www.bls.gov/news.release/cpi.nr0.htm"}
+  - {title: "FOMC 성명서·의사록 (연준)", url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"}
+  - {title: "미국 고용보고서 (BLS)", url: "https://www.bls.gov/news.release/empsit.nr0.htm"}

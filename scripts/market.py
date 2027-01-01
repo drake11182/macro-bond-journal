@@ -45,6 +45,11 @@ SERIES = {
     "us_ig_oas": ("미 IG 회사채 OAS", "fred", "BAMLC0A0CM", "pct"),
     "wti":    ("WTI",           "oil", ("CL=F", "DCOILWTICO"), "usd"),
     "brent":  ("브렌트",        "oil", ("BZ=F", "DCOILBRENTEU"), "usd"),
+    "kospi":  ("KOSPI",         "yahoo", "^KS11", "idx"),
+    "spx":    ("S&P 500",       "yahoo", "^GSPC", "idx"),
+    "dxy":    ("달러인덱스",     "yahoo", "DX-Y.NYB", "idx"),
+    "gold":   ("금",            "yahoo", "GC=F", "usd"),
+    "copper": ("구리",          "yahoo", "HG=F", "usd"),
 }
 
 # 스프레드: key: (라벨, A, B)  → A - B (bp)
@@ -61,7 +66,8 @@ SPREADS = {
 KR_TABLE = ["base", "cd91", "msb1y", "ktb1y", "ktb2y", "ktb3y", "ktb5y", "ktb10y",
             "ktb20y", "ktb30y", "ktb50y"]
 CREDIT_TABLE = ["aa3y", "bbb3y", "us_ig_oas"]
-GLOBAL_TABLE = ["ust2y", "ust10y", "ust30y", "usdkrw", "wti", "brent"]
+GLOBAL_TABLE = ["ust2y", "ust10y", "ust30y", "usdkrw"]
+ASSET_TABLE = ["kospi", "spx", "dxy", "wti", "brent", "gold", "copper"]
 
 
 # ───────────────────────── fetchers ─────────────────────────
@@ -138,6 +144,8 @@ def fetch(days: int = 20) -> dict[str, dict[str, float]]:
                 result[key] = ust.get(code, {})
             elif src == "fred":
                 result[key] = _fred(code, start)
+            elif src == "yahoo":
+                result[key] = _yahoo(code, days)
             elif src == "oil":
                 try:
                     result[key] = _yahoo(code[0], days)
@@ -227,7 +235,7 @@ def fmt_change(unit: str, cur: float, prev: float | None) -> str:
 def fmt_value(unit: str, v: float) -> str:
     if unit == "pct":
         return f"{v:.3f}%"
-    if unit == "krw":
+    if unit in ("krw", "idx"):
         return f"{v:,.1f}"
     return f"${v:,.2f}"
 

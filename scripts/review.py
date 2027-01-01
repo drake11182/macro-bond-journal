@@ -51,7 +51,14 @@ def parse_journal(path: Path) -> dict:
             mm = re.match(r"^- (.+?):\s*(.*)$", line.strip())
             if mm:
                 out["views"][mm.group(1).strip()] = mm.group(2).strip()
-    w = re.search(r"### ✍️ 총평\s*(.*)$", txt, re.S)
+    my = re.search(r"<!-- MY-START.*?-->(.*?)<!-- MY-END -->", txt, re.S)
+    for line in (my.group(1).splitlines() if my else []):
+        if line.strip().startswith("- ") and line.split(":", 1)[-1].strip():
+            out["comments"].append({"about": "오늘의 원문", "text": line.strip()[2:]})
+    miss = re.search(r"^- 놓친 것:[ \t]*(\S.*)$", txt, re.M)
+    if miss:
+        out["comments"].append({"about": "AI와 비교해 놓친 것", "text": miss.group(1)})
+    w = re.search(r"### ✍️ 총평\s*(.*?)(?=<!-- AI-START -->|\Z)", txt, re.S)
     if w:
         body = re.sub(r"<!--.*?-->", "", w.group(1), flags=re.S)
         out["wrapup"] = "\n".join(l.lstrip("> ").rstrip() for l in body.splitlines()).strip()
@@ -230,7 +237,7 @@ def ai_review(kind, journals, scored, period_moves_txt) -> dict | None:
 
 # ───────────────────────── 렌더링 ─────────────────────────
 
-MOVE_KEYS = ["ktb3y", "ktb10y", "ktb30y", "ktb_10_3", "aa_ktb3", "ust10y", "kr_us_10", "usdkrw", "wti"]
+MOVE_KEYS = ["kospi", "dxy", "ktb3y", "ktb10y", "ktb30y", "ktb_10_3", "aa_ktb3", "ust10y", "kr_us_10", "usdkrw", "wti"]
 
 
 def label_unit(key):
